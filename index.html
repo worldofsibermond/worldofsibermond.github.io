@@ -329,7 +329,7 @@ const home=()=>`
 <p>What began with underwriting commitments and structuring exclusive investment deals now spans sales mandates, financial structuring, off-market transactions, development partnerships and barter construction.</p>
 <p>Its own developments include a farmland and villa community in Karjat with SaffronStays, and Silhara, a designer villa development in Khopoli with Omega Realty.</p></div>
 <dl class="facts"><div><dt>15+ years</dt><dd>in the Indian real estate sector</dd></div><div><dt>Mumbai first</dt><dd>concentrated in the south and west of the metropolitan region</dd></div><div><dt>Reaching out</dt><dd>Navi Mumbai, Karjat, Alibaug, Dighi, Sindhudurg and Goa</dd></div></dl></section>
-<section class="band founder"><div class="frame"><img src="img/founder.webp" width="450" height="600" alt="Aditya Jhunjhunwala, founder and CEO of Sibermond Realty, seated in an armchair"></div>
+<section class="band founder"><div class="frame"><img decoding="async" src="img/founder.webp" width="450" height="600" alt="Aditya Jhunjhunwala, founder and CEO of Sibermond Realty, seated in an armchair"></div>
 <div class="say"><div><h2 class="metal">Aditya Jhunjhunwala</h2><p class="role">Founder &amp; CEO, Sibermond Realty</p></div>
 <figure><figcaption>The promise to clients</figcaption><blockquote>“Partnerships built on trust, integrity, and a deep understanding of their unique needs.”</blockquote></figure>
 <div class="vision"><h3>The vision</h3><p>To give customers, developers, landowners and everyone in the industry the advice and solutions they need to reach their full potential.</p>
@@ -343,7 +343,7 @@ const rows=l=>l.map((p,n)=>`<a class="row" style="--n:${Math.min(n,8)+2}" data-b
 const world=w=>`<section class="world" data-box="${w.id}"><div class="top"><h1 class="metal" data-k="${w.id}" tabindex="-1">${w.name}</h1><p>${w.note}</p></div>
 ${rows(inWorld(w.id))}</section>${foot()}`;
 
-const frame=p=>{const many=p.img.length>1,tag=many?'button':'div';return Array.isArray(p.img)?`<${tag} class="frame swap"${many?` type="button" aria-label="${esc(p.name)}: show the next view"`:''}${p.shape?` style="--shape:${p.shape}"`:''}>${p.img.map((s,n)=>`<img${n?'':' class="on"'} src="${esc(s)}" data-cap="${esc((Array.isArray(p.cap)?p.cap[n]:p.cap)||'')}" alt="${many?'':esc(p.name)}">`).join('')}${many||p.cap?`<span class="hint">${many?(p.cap?`<span class="cap" style="margin-right:auto">${esc(Array.isArray(p.cap)?p.cap[0]:p.cap)}</span>`:'')+(p.img.length>2?'Next view ':'Other view ')+arr:esc(p.cap)}</span>`:''}</${tag}>`
+const frame=p=>{const many=p.img.length>1,tag=many?'button':'div';return Array.isArray(p.img)?`<${tag} class="frame swap"${many?` type="button" aria-label="${esc(p.name)}: show the next view"`:''}${p.shape?` style="--shape:${p.shape}"`:''}>${p.img.map((s,n)=>`<img decoding="async"${n?'':' class="on"'} src="${esc(s)}" data-cap="${esc((Array.isArray(p.cap)?p.cap[n]:p.cap)||'')}" alt="${many?'':esc(p.name)}">`).join('')}${many||p.cap?`<span class="hint">${many?(p.cap?`<span class="cap" style="margin-right:auto">${esc(Array.isArray(p.cap)?p.cap[0]:p.cap)}</span>`:'')+(p.img.length>2?'Next view ':'Other view ')+arr:esc(p.cap)}</span>`:''}</${tag}>`
  :`<div class="frame">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)} elevation">`:`<div class="hold"><svg aria-hidden="true"><use href="#mark"/></svg>Elevation to follow</div>`}</div>`};
 const project=p=>{const w=WORLDS.find(x=>x.id===p.w);
 return `<div class="page"><article class="sheet"><a class="close" href="#${w.id}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l14 14M15 1 1 15"/></svg>Close</a>${frame(p)}
@@ -358,8 +358,12 @@ const step=document.getElementById('step'),[prev,next]=step.children;let dir=0;
 const aim=k=>{const p=PROJECTS.find(x=>x.id===k),l=p?inWorld(p.w):[];step.hidden=l.length<2;if(step.hidden)return;const i=l.indexOf(p);
  [[prev,l.at(i-1),'Previous'],[next,l[(i+1)%l.length],'Next']].forEach(([a,q,n])=>{a.href='#'+q.id;a.title=q.name;a.setAttribute('aria-label',n+' project: '+q.name)})};
 prev.addEventListener('click',()=>dir=-1);next.addEventListener('click',()=>dir=1);
+/* pictures start loading the moment a project is pointed at, and the neighbours' first pictures follow once a page is open */
+const kept=new Map,warm=k=>{const p=PROJECTS.find(x=>x.id===k),s=p&&[].concat(p.img)[0];if(!s||kept.has(s))return;const i=new Image;i.decoding='async';i.src=s;kept.set(s,i)};
+['pointerover','pointerdown','focusin'].forEach(x=>document.addEventListener(x,e=>{const a=e.target.closest?.('a[href^="#"]');if(a)warm(a.hash.slice(1))},{passive:true}));
+const near2=()=>{if(!step.hidden)setTimeout(()=>[next,prev].forEach(a=>warm(a.hash.slice(1))),700)};
 const paint=(k,first)=>{const w=WORLDS.find(x=>x.id===k),p=PROJECTS.find(x=>x.id===k);
- app.innerHTML=w?world(w):p?project(p):home();aim(k);
+ app.innerHTML=w?world(w):p?project(p):home();aim(k);near2();
  document.title=(w||p?(w||p).name+' | ':'')+'The World of Sibermond';
  if(!first){scrollTo({top:(p?0:pos[k])||0,behavior:'instant'});if(!step.contains(document.activeElement))app.querySelector('h1[tabindex]')?.focus({preventScroll:true})}now=k};
 const root=document.documentElement,depth=k=>k==='home'?0:WORLDS.some(w=>w.id===k)?1:2;
