@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The World of Sibermond</title>
+<meta name="claude:search" content="A black and gold luxury website for Sibermond Realty's property portfolio. Choose residential, commercial, vacation homes or land, then open any project to see its highlights, the deal and the manager. A luxury real estate portfolio, digital brochure and private listing site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0908;--panel:#12100d;--ink:#f3ead9;--soft:#b9ad98;--gold:#d9b46c;--line:rgba(217,180,108,.28);
+--metal:linear-gradient(102deg,#a57a35 0%,#e6c57f 24%,#fff0c9 42%,#d3a452 62%,#f0d597 82%,#a87c36 100%);
+--ease:cubic-bezier(.62,.04,.12,1);--soft-ease:cubic-bezier(.16,1,.3,1);--serif:'Cormorant Garamond','Cormorant',Garamond,Georgia,serif;--sans:'Hanken Grotesk',system-ui,'Segoe UI',sans-serif;--gut:clamp(20px,5vw,84px)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;background:var(--bg);scrollbar-gutter:stable;scrollbar-color:#4a3a1e var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:var(--grain)}
+#app,header{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--gold);outline-offset:5px}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.012em;text-wrap:balance}
+.metal{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;height:84px;padding:0 var(--gut)}
+.brand{display:flex;align-items:center;gap:13px;min-height:44px;font-weight:500;letter-spacing:.04em}
+.brand svg{width:24px;height:31px}
+header nav{display:flex;gap:clamp(14px,2.4vw,36px);align-items:center;color:var(--soft);font-size:15px}
+nav a,nav button{min-height:44px;display:inline-flex;align-items:center;padding:0;transition:color .5s}
+nav a:hover,nav button:hover{color:var(--gold)}
+
+/* top bar: menu, logo, search */
+h1[tabindex]:focus-visible{outline:0}
+header,.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;height:84px;padding:0 var(--gut)}
+.brand{gap:12px;font:500 27px/1 var(--serif);letter-spacing:.01em}.brand svg{width:20px;height:26px;flex:none}
+.tool{display:inline-flex;align-items:center;gap:14px;min-width:44px;min-height:44px;padding:0;justify-self:start;color:var(--soft);font-size:15px;transition:color .5s}
+.tool:focus-visible{outline:0;color:var(--gold);box-shadow:inset 0 -1px 0 var(--gold)}.tool:last-child{justify-self:end;justify-content:flex-end}.tool:hover{color:var(--ink)}
+.tool svg{width:24px;height:16px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.2;overflow:visible}
+.tool path{transition:transform .9s var(--soft-ease);transform-origin:0 50%}.tool .two{transform:scaleX(.62)}.tool:hover .two{transform:none}
+.tool .x{transform-origin:12px 8px}.tool:hover .x{transform:rotate(90deg)}
+/* the curtain: one full page for the menu and the search */
+#over{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--ink);background:var(--grain),radial-gradient(60% 80% at 82% 60%,#21170a,transparent),#0b0907;overflow:hidden}
+#over::backdrop{background:none}.lock{overflow:hidden}
+#over>i{position:absolute;z-index:2;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#a57a35 12%,#fff0c9 50%,#a57a35 88%,transparent);pointer-events:none}
+.pane{height:calc(100% - 84px);padding:clamp(8px,3vh,36px) var(--gut) clamp(24px,5vh,56px)}#over .pane[hidden]{display:none}
+#p-menu{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,6vw,110px);align-items:center;overflow-y:auto}
+#p-menu a{display:flex;align-items:baseline;justify-content:space-between;gap:20px;min-height:0;padding:clamp(10px,1.8vh,20px) 0;border-bottom:1px solid var(--line);color:var(--ink);transition:color .6s,opacity .6s}
+#p-menu b{font:500 clamp(36px,min(5.4vw,8.6vh),78px)/1.08 var(--serif);letter-spacing:-.012em;transition:transform 1s var(--soft-ease)}#p-menu span{color:var(--soft);font-size:15px;white-space:nowrap}
+#p-menu nav:hover a:not(:hover){opacity:.42}#p-menu a:hover,#p-menu a:focus-visible{color:var(--gold)}#p-menu a:hover b{transform:translateX(14px)}
+#p-menu>svg{width:100%;max-height:58vh;stroke:var(--gold);fill:none;stroke-width:.8}
+#p-search{display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(18px,3.4vh,38px)}
+.ask{position:relative}.ask::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--gold),rgba(217,180,108,.25));transform-origin:0 0}
+#q{display:block;width:100%;padding:0 0 clamp(12px,2vh,22px);border:0;border-radius:0;background:none;color:var(--ink);font:500 clamp(32px,min(5vw,8vh),70px)/1.2 var(--serif);letter-spacing:-.012em;caret-color:var(--gold);-webkit-appearance:none;appearance:none;outline:0}
+#q::placeholder{color:#8d826f;opacity:1}#q::-webkit-search-cancel-button{display:none}
+.finds{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,6vw,110px);min-height:0}
+#found{position:relative;overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-color:#4a3a1e transparent}
+#found a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:4px 24px;align-items:baseline;padding:15px 16px 15px 0;border-bottom:1px solid rgba(217,180,108,.16)}
+#found b{font:500 clamp(24px,2.1vw,31px)/1.15 var(--serif);transition:transform .8s var(--soft-ease),color .4s}#found a.at b{color:var(--gold);transform:translateX(10px)}
+#found span,#found p{color:var(--soft);font-size:15px;line-height:1.45}#found p{max-width:44ch}
+.tips{display:flex;flex-wrap:wrap;gap:4px 34px;margin-top:10px}.tips button{min-height:46px;padding:0;font:500 25px/1 var(--serif);color:var(--ink);transition:color .4s}.tips button:hover{color:var(--gold)}
+#look{position:relative;min-height:0;max-height:560px;overflow:hidden;border:1px solid var(--line);background:#120f0b;transition:opacity .6s}#look:empty{opacity:0}
+#look img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:look 1.2s var(--soft-ease) both}#look svg{position:absolute;inset:0;margin:auto;width:60px;height:78px;opacity:.7}
+@keyframes look{from{opacity:0;transform:scale(1.06)}}
+.up #p-menu a,.up .ask,.up .finds{animation:rise2 1.2s calc(.28s + var(--n,0)*70ms) var(--soft-ease) both}.up .ask::after{animation:line 1.5s .45s var(--ease) both}
+@keyframes line{from{transform:scaleX(0)}}
+/* line drawings draw themselves */
+@keyframes draw{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+.draw path{animation:draw 1.5s calc(.1s + var(--i)*65ms) cubic-bezier(.6,0,.2,1) both}
+/* home sections arrive as you reach them */
+.wait{opacity:0}.in{animation:rise2 1.5s calc(var(--d,0)*130ms) var(--soft-ease) both}.in.door path{animation:draw 1.7s calc(.35s + var(--d,0)*130ms + var(--i)*55ms) cubic-bezier(.6,0,.2,1) both}
+.open .frame img.on{animation:settle 2.2s var(--soft-ease) both}@keyframes settle{from{transform:scale(1.08)}}
+@media(max-width:860px){#p-menu,.finds{grid-template-columns:minmax(0,1fr)}#p-menu>svg,#look{display:none}#p-menu{align-items:start}#p-menu b{font-size:clamp(28px,9vw,64px);white-space:nowrap}#p-menu a{padding:18px 0}}
+@media(max-width:640px){header,.bar{height:70px;gap:10px}.pane{height:calc(100% - 70px)}.tool span{display:none}.brand{font-size:25px}#found a{grid-template-columns:minmax(0,1fr)}#q{font-size:34px}}
+
+/* cover */
+.cover{min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);padding:0 var(--gut) clamp(24px,4vh,44px);display:grid}
+.plate{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;overflow:hidden}
+.plate::before{content:"";position:absolute;inset:0;border:1px solid var(--line);background:radial-gradient(58% 80% at 76% 48%,#33240f 0%,#19130a 45%,transparent 100%)}
+.plate::after,.frame::after{content:"";position:absolute;inset:9px;border:1px solid rgba(217,180,108,.14);pointer-events:none}
+.plate>div:not(.arms){padding:clamp(28px,5vw,84px);position:relative;z-index:1}
+.cover h1{font-size:clamp(44px,6.7vw,112px);line-height:.96}
+.cover p{margin-top:clamp(20px,3vh,34px);max-width:42ch;color:var(--soft);font-size:clamp(16px,1.3vw,19px)}
+
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:54px;margin-top:clamp(26px,4vh,44px);padding:0 30px;border:1px solid var(--gold);color:var(--gold);transition:background .7s var(--ease),color .7s var(--ease)}
+.btn:hover{background:var(--gold);color:#14100a}
+
+/* doors */
+#s-worlds{padding-top:clamp(40px,6vh,72px)}
+.band{padding:clamp(64px,10vw,140px) var(--gut)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:clamp(32px,5vw,64px)}
+.lead h2,.about h2{font-size:clamp(38px,5vw,68px)}
+.lead p{color:var(--soft);max-width:46ch;justify-self:end}
+.doors{display:flex;gap:14px;height:min(72vh,640px);min-height:480px}
+.door{position:relative;flex:1 1 0;border:1px solid var(--line);background:linear-gradient(180deg,#17130d,#0d0b09 70%);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:border-color .9s}
+.door::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 38%,rgba(217,180,108,.2),transparent 72%);opacity:0;transition:opacity 1.1s var(--soft-ease)}
+.door:hover::before,.door:focus-visible::before{opacity:1}
+.door:hover,.door:focus-visible{border-color:rgba(217,180,108,.75)}
+.door svg{width:100%;height:58%;padding:36px 26px 0;stroke:var(--gold);fill:none;stroke-width:1.1;opacity:.72;position:relative;transition:opacity .9s,transform 1.4s var(--soft-ease)}
+.door:hover svg{opacity:1;transform:translateY(-8px)}
+.door div{padding:26px;white-space:nowrap}
+.door h3{font-size:clamp(28px,2.7vw,42px)}
+.door span{display:block;margin-top:8px;color:var(--soft)}
+
+/* about */
+.about{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 80px}
+.about .txt p{color:var(--soft);max-width:60ch}.about .txt p+p{margin-top:18px}
+.about .txt p:first-child{font:400 clamp(24px,2.2vw,31px)/1.32 var(--serif);color:var(--ink)}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.facts div{padding:30px 30px 0 0}.facts dt{font:500 clamp(30px,3.4vw,50px)/1.05 var(--serif)}.facts dd{color:var(--soft);margin-top:8px;max-width:32ch}
+footer{border-top:1px solid var(--line);padding:34px var(--gut) 44px;display:flex;flex-wrap:wrap;gap:16px 50px;justify-content:space-between;color:var(--soft);font-size:14px}
+footer p{max-width:76ch}
+
+/* founder */
+.founder{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,450px) minmax(0,1fr);gap:clamp(40px,6vw,72px) clamp(36px,7vw,120px);align-items:center}
+.founder .frame{aspect-ratio:3/4;min-height:0;width:100%}
+.say{display:grid;gap:clamp(28px,4vh,44px)}.say h2{font-size:clamp(38px,5vw,72px);width:fit-content}
+.role,.say figcaption{color:var(--soft)}.role{margin-top:6px;font-size:17px}
+.say figure{margin:0;padding:clamp(22px,3vh,32px) 0;border-block:1px solid var(--line)}
+.say blockquote{margin:10px 0 0;font:italic 400 clamp(25px,2.3vw,34px)/1.3 var(--serif);max-width:28ch;text-wrap:balance}
+.vision h3{font-size:clamp(27px,2.4vw,36px);margin-bottom:14px}.vision p{max-width:58ch}.vision p+p{margin-top:14px;color:var(--soft)}
+.values{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:30px}
+.values li{border-top:1px solid var(--line);padding:18px 0;font:500 clamp(20px,1.7vw,25px)/1.2 var(--serif)}
+
+/* category */
+.world{padding:clamp(20px,4vh,50px) var(--gut) 90px}
+.world .top{display:flex;justify-content:space-between;align-items:end;gap:30px;padding-bottom:clamp(28px,5vh,56px)}
+.world h1{font-size:clamp(52px,8.4vw,124px);width:fit-content}
+.world .top p{color:var(--soft);max-width:34ch;padding-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.9fr) 28px;gap:12px 30px;align-items:center;border-top:1px solid var(--line);padding:24px 0;position:relative}
+.row h2,.row .arrow{transition:transform 1s var(--soft-ease)}.row:hover h2{transform:translateX(18px)}.row:hover .arrow{transform:translateX(8px)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row::before{content:"";position:absolute;inset:-1px calc(var(--gut)*-1);background:linear-gradient(90deg,transparent,rgba(217,180,108,.11) 30%,rgba(217,180,108,.11) 70%,transparent);opacity:0;transition:opacity .7s;pointer-events:none}
+.row:hover::before,.row:focus-visible::before{opacity:1}
+.row h2{font-size:clamp(29px,3.4vw,48px);width:fit-content}
+.row span{color:var(--soft)}.row b{font-weight:500;color:var(--gold)}
+.arrow{width:28px;height:14px;stroke:var(--gold);fill:none;stroke-width:1.2}
+
+/* project */
+.sheet{min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);padding:0 var(--gut) 40px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-rows:auto 1fr;gap:14px clamp(30px,5vw,84px)}
+.frame{position:relative;border:1px solid var(--line);min-height:420px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 60% at 50% 42%,#2a1f10,#120f0b 75%)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* two images, one frame: a click fades to the other view */
+.swap{width:100%;min-height:0;padding:0;align-self:center;aspect-ratio:var(--shape,4/5);max-height:calc(100svh - 160px)}
+.swap img{opacity:0;transform:scale(1.035);transition:opacity 1.1s ease,transform 1.8s var(--soft-ease)}
+.swap img.on{opacity:1;transform:none}
+.swap .hint{position:absolute;z-index:1;inset:auto 0 0;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:56px 26px 24px;color:var(--ink);font-size:15px;background:linear-gradient(transparent,rgba(10,9,8,.78))}
+.swap .arrow{transition:transform 1s var(--soft-ease)}.swap:hover .arrow{transform:translateX(6px)}
+.frame .hold{text-align:center;color:var(--soft);font-size:15px}.frame .hold svg{width:74px;height:95px;display:block;margin:0 auto 24px;opacity:.85}
+.info{display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3.2vh,34px)}
+.info h1{font-size:clamp(42px,5.4vw,82px);width:fit-content}
+.info .where{color:var(--soft);font-size:17px;margin-top:8px}
+.info ul{list-style:none;columns:2;column-gap:44px}
+.info li{break-inside:avoid;padding:11px 0;border-top:1px solid rgba(217,180,108,.16);line-height:1.45}
+.pending{color:var(--soft);font:italic 400 24px/1.4 var(--serif);max-width:32ch}
+.deal{border:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.deal div{padding:20px 22px;box-shadow:-1px 0 0 var(--line)}
+.deal dt{color:var(--soft);font-size:14px}.deal dd{overflow-wrap:break-word;font:500 clamp(20px,1.6vw,25px)/1.18 var(--serif);margin-top:5px}
+.deal .price dd{color:var(--gold)}
+.deal .reg dd{font:400 14px/1.6 var(--sans);letter-spacing:-.01em}
+.close{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:14px;min-height:44px;color:var(--soft);transition:color .5s}
+.close:hover{color:var(--gold)}.close svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.2;transition:transform .9s var(--soft-ease)}.close:hover svg{transform:rotate(90deg)}
+/* left and right arrows on a project */
+#step a{position:fixed;z-index:4;top:50%;width:52px;height:52px;margin-top:-26px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:#12100d;transition:border-color .5s,background .5s}
+#step a:hover{border-color:var(--gold);background:#231a0d}
+#step[hidden]{display:none}
+#step a:first-child{left:max(8px,calc((var(--gut) - 52px)/2))}#step a:last-child{right:max(8px,calc((var(--gut) - 52px)/2))}
+#step svg{width:22px;height:14px;stroke:var(--gold);fill:none;stroke-width:1.2}#step a:first-child svg{transform:scaleX(-1)}
+@media(max-width:1280px){#step::before{content:"";position:fixed;z-index:3;inset:auto 0 0;height:108px;background:linear-gradient(transparent,var(--bg) 26%);pointer-events:none}#step a{top:auto;bottom:18px;margin:0}#step a:first-child{left:var(--gut)}#step a:last-child{right:var(--gut)}.page+footer{padding-bottom:124px}}
+/* opening */
+.cover h1 span{display:block;overflow:hidden;margin-bottom:-.1em}.cover h1 i{display:block;font-style:normal}
+.arms{justify-self:center;position:relative;z-index:1;width:min(66%,360px);aspect-ratio:620/810}.arms svg{position:absolute;inset:0;width:100%;height:100%}
+.arms::before{content:"";position:absolute;inset:-22%;background:radial-gradient(closest-side,rgba(233,190,104,.26),transparent)}
+/* 1 logo pops up alone in the centre, 2 it glides to its place, 3 the text follows */
+.intro .arms{will-change:transform,opacity;animation:pop 3.7s .25s both}
+.intro .arms::before{animation:glow 1.8s .5s ease-out both}
+.intro .plate::before,.intro .plate::after{animation:show 1.6s 2.5s ease both}
+.intro h1 i{animation:lift 1.6s 3s var(--soft-ease) both}.intro h1 span+span i{animation-delay:3.18s}
+.intro p{animation:rise 1.5s 3.6s var(--soft-ease) both}.intro .btn{animation:rise 1.5s 3.8s var(--soft-ease) both}
+.opening header{animation:show 1.5s 3.7s ease-out both}
+@keyframes pop{0%{opacity:0;transform:translate3d(var(--ox),var(--oy),0) scale(.5);animation-timing-function:cubic-bezier(.2,1.25,.35,1)}
+14%{opacity:1}34%{opacity:1;transform:translate3d(var(--ox),var(--oy),0) scale(1.08);animation-timing-function:linear}
+56%{transform:translate3d(var(--ox),var(--oy),0) scale(1.11);animation-timing-function:cubic-bezier(.66,0,.14,1)}
+100%{opacity:1;transform:none}}
+@keyframes glow{from{opacity:0;transform:scale(.6)}}
+@keyframes lift{from{transform:translateY(112%)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes show{from{opacity:0}}
+
+/* the pop-up: a gold-edged panel unfolds from the line you click, then the page settles in. Transform and opacity only. */
+#veil{position:fixed;inset:0;z-index:5;overflow:hidden;visibility:hidden;contain:strict}
+#veil.on{visibility:visible}
+#veil div{position:absolute;left:0;top:0;width:100%;height:100%;background:#0f0c08;transform-origin:0 0;will-change:transform,opacity}
+#veil b{position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,#a57a35 12%,#fff0c9 50%,#a57a35 88%,transparent);transform-origin:0 0;will-change:transform,opacity}
+@keyframes rise2{from{opacity:0;transform:translate3d(0,26px,0)}}
+.open h1,.open .where,.open .pending,.open li,.open .deal,.open .top p,.open .row{animation:rise2 1.15s calc(var(--n,0)*50ms) var(--soft-ease) both}
+.open .frame,.open .close{animation:show 1.1s .05s ease both}
+
+@media(max-width:1000px){
+.doors{height:auto;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.door{height:340px}
+.sheet{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.frame{min-height:min(56vh,440px)}.swap{min-height:0;max-height:none}
+.lead,.about,.founder{grid-template-columns:minmax(0,1fr)}.founder .frame{max-width:450px}.values{grid-template-columns:repeat(2,minmax(0,1fr))}.lead p{justify-self:start}
+.row{grid-template-columns:minmax(0,1fr) auto}.row .arrow{display:none}.row h2{grid-column:1/-1}}
+@media(max-width:640px){
+header{height:70px}nav .wide{display:none}
+.plate{grid-template-columns:minmax(0,1fr);align-content:center}.cover .arms{order:-1;width:auto;height:27vh;margin-top:34px;padding:0}.plate>div:not(.arms){padding:26px 28px 40px}
+.door{height:260px}.door div{padding:18px;white-space:normal}.door h3{font-size:26px}.door svg{padding:22px 16px 0}
+.facts{grid-template-columns:minmax(0,1fr)}.world .top{display:block}.world .top p{margin-top:14px}
+.info ul{columns:1}.row{grid-template-columns:minmax(0,1fr)}.deal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset=".38" stop-color="#e5bd68"/><stop offset="1" stop-color="#9c6a22"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2=".8"><stop offset="0" stop-color="#9c6a22"/><stop offset=".62" stop-color="#e9c67a"/><stop offset="1" stop-color="#fff0c4"/></linearGradient>
+<symbol id="armA" viewBox="110 50 620 810"><path fill="#4b3110" transform="translate(9 14)" d="M400 70 438 116 202 332 438 545 400 588 134 356V310Z"/><path fill="url(#g1)" stroke="#ffeebf" stroke-width="3" d="M400 70 438 116 202 332 438 545 400 588 134 356V310Z"/></symbol>
+<symbol id="armB" viewBox="110 50 620 810"><path fill="#4b3110" transform="translate(9 14)" d="M432 306 700 542V588L416 832 378 790 634 563 394 350Z"/><path fill="url(#g2)" stroke="#ffeebf" stroke-width="3" d="M432 306 700 542V588L416 832 378 790 634 563 394 350Z"/></symbol>
+<symbol id="mark" viewBox="110 50 620 810"><use href="#armA" x="110" y="50" width="620" height="810"/><use href="#armB" x="110" y="50" width="620" height="810"/></symbol>
+<symbol id="arr" viewBox="0 0 28 14"><path d="M0 7h27M21 1l6 6-6 6"/></symbol></defs></svg>
+
+<header><button class="tool" type="button" data-open="menu" aria-haspopup="dialog" aria-label="Menu"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M0 4.5h24"/><path class="two" d="M0 11.5h24"/></svg><span>Menu</span></button>
+<a class="brand" href="#home" aria-label="Sibermond, home"><svg aria-hidden="true"><use href="#mark"/></svg>Sibermond</a>
+<button class="tool" type="button" data-open="search" aria-haspopup="dialog" aria-label="Search"><span>Search</span><svg viewBox="0 0 16 16" aria-hidden="true" style="width:17px"><path d="M11.4 11.4 15.5 15.5M6.8 12.6a5.8 5.8 0 1 0 0-11.6 5.8 5.8 0 0 0 0 11.6Z"/></svg></button></header>
+<dialog id="over"><i></i><div class="bar"><button class="tool" type="button" id="shut" aria-label="Close"><svg viewBox="0 0 24 16" aria-hidden="true"><path class="x" d="M5 1l14 14M19 1 5 15"/></svg><span>Close</span></button><a class="brand" href="#home" aria-label="Sibermond, home"><svg aria-hidden="true"><use href="#mark"/></svg>Sibermond</a></div>
+<div class="pane" id="p-menu"><nav aria-label="Main"></nav><svg viewBox="0 20 200 190" aria-hidden="true"></svg></div>
+<div class="pane" id="p-search" role="search"><div class="ask"><input id="q" type="search" placeholder="Name, place or size" aria-label="Search projects" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div>
+<div class="finds" style="--n:2"><div id="found" role="listbox" aria-label="Projects found"></div><div id="look" aria-hidden="true"></div></div></div></dialog>
+<main id="app"></main><nav id="step" aria-label="Change project" hidden><a><svg viewBox="0 0 28 14" aria-hidden="true"><use href="#arr"/></svg></a><a><svg viewBox="0 0 28 14" aria-hidden="true"><use href="#arr"/></svg></a></nav><div id="veil" aria-hidden="true"><div></div><b></b><b></b></div>
+
+<script>
+{
+/* ---------- CONTENT: edit here ----------
+   img: put a picture beside this file and name it, e.g. img:'img/obb.jpg', or several as img:['a.jpg','b.jpg']: a click on the frame fades to the next one (shape:'1/1' suits wide pictures). Empty shows the gold placeholder frame.
+   deal: [label, value] pairs. The first is shown in gold. */
+const WORLDS=[
+ {id:'residential',name:'Residential',note:'Sea-facing towers and city addresses from Worli to Thane.',
+  art:'<path d="M20 200h160M58 200V46l24-16 24 16v154M106 200V84l18-10 18 10v116M70 60v140M82 50v150M94 60v140M118 96v104M130 96v104M58 80h48M58 110h48M58 140h48M58 170h48M106 120h36M106 150h36M106 180h36"/>'},
+ {id:'commercial',name:'Commercial',note:'Offices, whole buildings and retail along Mumbai’s business spine.',
+  art:'<path d="M20 200h160M44 200V58l64-24v166M108 34l48 30v136M44 86l64-18 48 22M44 114l64-12 48 14M44 142l64-6 48 8M44 170h64l48 2M66 50v150M88 42v158M132 49v151"/>'},
+ {id:'vacation-homes',name:'Vacation homes',note:'Private villas in Alibaug, Karjat and Khopoli.',
+  art:'<path d="M20 172h160M34 112l66-42 66 42M46 105v67M154 105v67M46 128h108M70 128v44M100 128v44M130 128v44M30 184h140M42 194h116M60 204h80M168 172c0-30 2-50 8-66M176 106c-12-8-20-4-24 4M176 106c2-12 10-14 16-12M176 106c8-2 14 4 16 12"/>'},
+ {id:'land',name:'Land',note:'Estate plots to hold, or to build a legacy on.',
+  art:'<path d="M20 200h160M20 150c34-34 56-40 82-12 20-30 44-32 78-2M20 168c40-26 66-26 92-8 22-14 42-14 68 0M20 184c50-16 110-16 160 0M132 66a17 17 0 1 0 .1 0M60 200l22-32M140 200l-16-34M100 200v-38"/>'}];
+
+const PROJECTS=[
+ {id:'embassy-citadel',w:'residential',name:'Embassy Citadel',at:'Worli, Mumbai',by:'Sumeet',img:['img/embassy-citadel-front.jpg','img/embassy-citadel-evening.jpg','img/embassy-citadel-crown.jpg'],cap:'Artist\u2019s impression',
+  hi:['1.9 acres of prime freehold land','G+81 storeys in two exclusive wings','Just three residences per floor','Panoramic sea, Sea Link and racecourse views','3 BHK + study, 1,840–1,900 sq ft','4 BHK, 2,150–3,625 sq ft','5 BHK, 5,385–5,560 sq ft','Jodi options and private decks','57 amenities across seven levels and 1,20,000 sq ft'],
+  deal:[['Price','₹15\u00a0Cr++ to ₹27\u00a0Cr++'],['Possession','2032'],['Status','Under construction, RERA received']]},
+ {id:'runwal-7-mahalaxmi',w:'residential',name:'Runwal 7 Mahalaxmi',at:'NM Joshi Marg and Sane Guruji Marg junction, Mumbai',by:'Sumeet',img:['img/runwal-7-dusk.jpg','img/runwal-7-deck.jpg'],cap:'Artist\u2019s impression',
+  hi:['Vastu-compliant homes with imported marble flooring','65,000 sq ft clubhouse with 100+ amenities','About 1.5 acres of landscape','11 ft floor-to-ceiling height','Jain temple and Ganesh temple within the premises','2 BHK, 784 and 814 sq ft','3 BHK, 1,297 and 1,483 sq ft','4 BHK, 2,079 sq ft'],
+  deal:[['Price','₹4\u00a0Cr+ onwards'],['Offer','Limited inventory'],['Homes','2, 3 and 4 BHK']]},
+ {id:'raaya-residential',w:'residential',name:'Raaya Residential',at:'Mumbai',by:'Venu',img:['img/raaya-towers.jpg','img/raaya-crown.jpg'],cap:'Artist\u2019s impression',
+  hi:['4.5-acre land parcel','Two towers of G+70 storeys','Tower 1: 3 BHK, 1,700–1,900 sq ft','Tower 1: 4 BHK, 2,200–2,500 sq ft','Tower 2: 5 BHK residences','Construction has reached the 7th floor'],
+  deal:[['Asking','₹70,000 per sq ft'],['Possession','2030'],['Homes','3, 4 and 5 BHK']]},
+ {id:'modern-vivarea',w:'residential',name:'Modern Vivarea',at:'Saat Rasta, Mahalaxmi, Mumbai',by:'Venu',img:['img/vivarea-evening.jpg'],cap:'Artist\u2019s impression',
+  hi:['Two towers, North and South','Availability in the South Tower','3 BHK, 1,750 sq ft carpet','4 BHK, 2,259 sq ft carpet','Bare-shell homes, ready for your own design'],
+  deal:[['Asking','₹1,00,000 per sq ft'],['Homes','3 and 4 BHK'],['Handover','Bare shell']]},
+ {id:'godrej-trilogy',w:'residential',name:'Godrej Trilogy',at:'Worli, Mumbai',by:'Venu and Sumeet',img:['img/godrej-trilogy.jpg'],cap:'Artist\u2019s impression',
+  hi:['2.61 acres beside the racecourse','Uninterrupted Arabian Sea and Mahalaxmi Racecourse views','Two towers: Seaturf G+41, Seafront G+75','Just three residences per floor','3 bed, 1,752–1,856 sq ft','4 bed, 2,198–2,777 sq ft','Duplex and simplex homes over 5,500 sq ft','More than 1,15,000 sq ft of amenities','Architecture by HB Design, interiors by Aston Design, landscape by L49','2 minutes to the Coastal Road, 5 to the Sea Link and the metro'],
+  deal:[['Price','On request'],['Homes','3 and 4 bed, duplex, simplex'],['MahaRERA','PR1171012501267, PR1171012501309']]},
+ {id:'bandra-bay',w:'residential',name:'Bandra Bay',at:'Bandra, Mumbai',by:'',img:'',hi:[],deal:[['Price','On request']]},
+ {id:'icc',w:'residential',name:'Three ICC',at:'Island City Center, Dadar, Mumbai',by:'Sumeet',img:['img/three-icc.jpg'],cap:'Artist\u2019s impression',
+  hi:['Limited collection of Sunset Residences','Expansive views of the Mumbai sunset','Spacious 3, 4 and 5 bed homes','Two private decks, off the living room and master bedroom','Cross-ventilated living and dining area','5 BHK: walk-in wardrobes in two bedrooms','4 BHK: walk-in wardrobe in one bedroom'],
+  deal:[['Price','On request'],['Homes','3, 4 and 5 bed'],['Collection','Sunset Residences']]},
+ {id:'prestige-mulund',w:'residential',name:'Prestige Bellanza Mulund',at:'Prestige City, Mulund West, Mumbai',by:'Venu',shape:'4/3',img:['img/prestige-bellanza.jpg','img/prestige-bellanza-front.jpg'],cap:'Artist\u2019s impression',
+  hi:['Homes in Tower C','3 BHK, 1,062 sq ft carpet','Available on the 4th and 5th floors','Building ready','Part of Prestige City'],
+  deal:[['Asking','₹3.10 Cr'],['Possession','March 2027'],['Home','3 BHK']]},
+ {id:'lakhani-empire',w:'residential',name:'Lakhani Empire Tower',at:'Thane',by:'Venu',shape:'1/1',img:['img/lakhani-empire.jpg','img/lakhani-empire-aerial.jpg'],cap:'Artist\u2019s impression',
+  hi:['Availability in the Legend Tower','2 BHK, 850 sq ft carpet','Above the 20th floor','City views','Building ready with OC'],
+  deal:[['Asking','₹2.50 Cr'],['Possession','Ready, OC received'],['Home','2 BHK']]},
+
+ {id:'obb',w:'commercial',name:'One Business Bay',at:'Senapati Bapat Marg, Mahim, Mumbai',by:'Sumeet',img:['img/one-business-bay.jpg','img/one-business-bay-evening.jpg'],
+  hi:['1.3-acre freehold land parcel','G+26 storey commercial tower','Directly on Senapati Bapat Marg','Double-height lobby','Boutique offices on floors 11 to 13 only','Larger offices of 3,500+ sq ft above','Three units left, 1,300–1,500 sq ft carpet'],
+  deal:[['Price','From ₹55,000 per sq ft'],['Possession','2029'],['Availability','Three units left']]},
+ {id:'dlh-bandra',w:'commercial',name:'DLH Bandra',at:'Kherwadi Junction, Western Express Highway, Bandra East',by:'Venu',shape:'1/1',img:['img/dlh-bandra-evening.jpg','img/dlh-bandra-day.jpg'],
+  hi:['Touches the Western Express Highway','G+18 storey structure','Entire building available','2,10,000 sq ft carpet area','12,000 sq ft on each floor plate','Building topped up'],
+  deal:[['Offer','Entire building, sale or lease'],['OC expected','In about two months'],['Price','On request']]},
+ {id:'prestige-bkc',w:'commercial',name:'Prestige BKC',at:'Opposite MIG Ground, Bandra, Mumbai',by:'Venu',img:'',
+  hi:['5-acre land parcel','Three commercial buildings of G+20 storeys','Eight basements','Double-height lobby','First six floors: offices of 800–2,000 sq ft','Above: full floor plates of 40,000 sq ft'],
+  deal:[['Asking','₹72,000 per sq ft'],['Possession','Four years'],['Status','RERA expected mid-January']]},
+ {id:'raaya-commercial',w:'commercial',name:'Raaya Commercial',at:'GD Ambedkar Marg, Worli, Mumbai',by:'Venu and Sumeet',img:'',
+  hi:['Half-acre land parcel','G+34 storey tower','12,000 sq ft on each floor','4,00,000 sq ft total development','Offices of 6,000–12,000 sq ft carpet'],
+  deal:[['Price','On request'],['Possession','2030'],['Status','RERA expected January to March']]},
+ {id:'green-park-retail',w:'commercial',name:'Green Park Retail',at:'Malad, Mumbai',by:'',shape:'3/2',img:['img/green-park-retail.jpg'],cap:'Representative image',
+  hi:['2,000 sq ft of retail space','Ground plus one floor','New launch'],
+  deal:[['Price','₹17\u00a0Cr'],['Payment plan','60:40'],['Handover','In two years']]},
+ {id:'lakhani-ulwe',w:'commercial',name:'Lakhani Ulwe Shop',at:'Sector 9, Ulwe, Navi Mumbai',by:'Venu',shape:'1/1',img:['img/lakhani-ulwe.jpg'],cap:'Lakhani Bliss, artist\u2019s impression',
+  hi:['Shop No. 3','Ground floor','250 sq ft carpet','Price calculated on saleable area'],
+  deal:[['Asking','₹18,000 per sq ft saleable'],['Possession','Three years'],['Space','250 sq ft carpet']]},
+
+ {id:'isprava-alibaug',w:'vacation-homes',name:'Isprava Alibaug',at:'Vaijali, Alibaug',by:'Amisha Waghela',shape:'5/4',img:['img/alibaug-villa-3bhk.jpg','img/alibaug-villa-35bhk.jpg','img/chapter-alibaug.jpg'],cap:'Artist\u2019s impression',
+  hi:['Gated community of 23 exclusive villas','3 and 3.5 bed configurations','Fully furnished homes','25 minutes from Mandwa Jetty by speedboat','About 90 minutes by road once the Rewas–Karanja sea link opens, expected 2027','Premium wellness amenities','Zero maintenance hassle'],
+  deal:[['Payment plan','30:70'],['Homes','3 and 3.5 bed villas'],['Price','On request']]},
+ {id:'isprava-karjat',w:'vacation-homes',name:'Isprava Karjat',at:'Karjat Chowk',by:'Amisha Waghela',shape:'5/4',img:['img/karjat-villa-pool.jpg','img/karjat-villa-garden.jpg'],cap:'Representative image',
+  hi:['Gated community of 18 exclusive villas','3-acre land parcel with good views','3, 3.5 and 4 bed configurations','5–10 minutes from the Atal Setu extension','Fully furnished homes','Premium wellness amenities','Zero maintenance hassle'],
+  deal:[['Payment plan','30:70'],['Homes','3, 3.5 and 4 bed villas'],['Status','RERA awaited']]},
+ {id:'silhara',w:'vacation-homes',name:'Silhara',at:'Khopoli, Maharashtra',by:'',img:['img/silhara-entrance.jpg','img/silhara-garden.jpg'],
+  hi:['Just 12 designer villas','Architecture inspired by the Maratha wada','Fully furnished 4 BHK homes','Villas of 2,400–2,700 sq ft','Plots of 4,000–4,500 sq ft','Private pool and garden','Pickleball court','About five minutes from the expressway toll','Developed with Omega Realty'],
+  deal:[['Price','₹6 Cr*'],['Payment plan','25:25:50'],['Balance','Final 50% on possession']]},
+ {id:'reserve-estate-villas',w:'vacation-homes',name:'The Reserve Estate Villas',at:'Karjat, Maharashtra',by:'',shape:'5/4',img:['img/tre-villa-night.jpg','img/tre-villa-day.jpg','img/tre-pool.jpg','img/tre-living.jpg','img/tre-dining.jpg','img/tre-bedroom.jpg'],
+  hi:['3 and 4 BHK villas','12 villas in development','Set within a farmland and villa community','In collaboration with SaffronStays'],
+  deal:[['Price','₹3 Cr onwards'],['Homes','3 and 4 BHK villas'],['Location','Karjat']]},
+
+ {id:'reserve-estate-plots',w:'land',name:'The Reserve Estate Plots',at:'Karjat, Maharashtra',by:'',shape:'5/4',img:['img/tre-plot-entrance.jpg','img/tre-gate.jpg'],cap:'Artist\u2019s impression',
+  hi:['Premium estate plots from about 22,000 sq ft','Agricultural land','Around ₹400 per sq ft','Part of a farmland and villa community','In collaboration with SaffronStays'],
+  deal:[['Price','₹85 lakh onwards'],['Payment plan','30:70, limited period'],['Land type','Agricultural']]}
+];
+/* ---------- END CONTENT ---------- */
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const app=document.getElementById('app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const inWorld=id=>PROJECTS.filter(p=>p.w===id),arr='<svg class="arrow" aria-hidden="true"><use href="#arr"/></svg>';
+const count=n=>n===1?'1 address':n+' addresses';
+
+/* each stroke of a drawing is its own path, so it can be drawn in turn */
+const lines=s=>s.match(/d="([^"]+)"/)[1].split(/(?=M)/).map((d,i)=>`<path pathLength="1" style="--i:${i}" d="${d}"/>`).join('');
+const home=()=>`
+<section class="cover"><div class="plate"><div><h1 aria-label="The World of Sibermond"><span><i class="metal">The World</i></span><span><i class="metal">of&nbsp;Sibermond</i></span></h1>
+<p>A private presentation of homes, workplaces, retreats and land, chosen by Sibermond Realty.</p>
+<button class="btn" id="enter" type="button">Enter the collection ${arr.replace('class="arrow"','class="arrow" style="stroke:currentColor"')}</button></div>
+<div class="arms" aria-hidden="true"><svg><use href="#armA"/></svg><svg><use href="#armB"/></svg></div></div></section>
+<section class="band" id="s-worlds"><div class="lead"><h2>Four worlds, one collection</h2><p>Choose where to begin. Every project opens as a single page: its elevation, its highlights, the deal, and who looks after it.</p></div>
+<div class="doors">${WORLDS.map(w=>`<a class="door" data-box="${w.id}" href="#${w.id}"><svg viewBox="0 20 200 190" aria-hidden="true">${lines(w.art)}</svg><div><h3 data-k="${w.id}">${w.name}</h3><span>${count(inWorld(w.id).length)}</span></div></a>`).join('')}</div></section>
+<section class="band about" id="s-about"><h2>About Sibermond</h2>
+<div class="txt"><p>Sibermond Realty is a real estate advisory that partners with developers, landowners, investors and property owners to get the best from every project.</p>
+<p>Its purpose is lasting value and growth, whether a client is starting a new development, seeking strategic advice or strengthening sales.</p>
+<p>What began with underwriting commitments and structuring exclusive investment deals now spans sales mandates, financial structuring, off-market transactions, development partnerships and barter construction.</p>
+<p>Its own developments include a farmland and villa community in Karjat with SaffronStays, and Silhara, a designer villa development in Khopoli with Omega Realty.</p></div>
+<dl class="facts"><div><dt>15+ years</dt><dd>in the Indian real estate sector</dd></div><div><dt>Mumbai first</dt><dd>concentrated in the south and west of the metropolitan region</dd></div><div><dt>Reaching out</dt><dd>Navi Mumbai, Karjat, Alibaug, Dighi, Sindhudurg and Goa</dd></div></dl></section>
+<section class="band founder"><div class="frame"><img src="img/founder.webp" width="450" height="600" alt="Aditya Jhunjhunwala, founder and CEO of Sibermond Realty, seated in an armchair"></div>
+<div class="say"><div><h2 class="metal">Aditya Jhunjhunwala</h2><p class="role">Founder &amp; CEO, Sibermond Realty</p></div>
+<figure><figcaption>The promise to clients</figcaption><blockquote>“Partnerships built on trust, integrity, and a deep understanding of their unique needs.”</blockquote></figure>
+<div class="vision"><h3>The vision</h3><p>To give customers, developers, landowners and everyone in the industry the advice and solutions they need to reach their full potential.</p>
+<p>Property is complex and always changing. Sibermond aims to be the guidance that makes the difference, with a seasoned team that adapts early and stays at the front of the industry.</p></div></div>
+<ul class="values" aria-label="Our values">${['Integrity','Excellence','Client-centricity','Innovation','Collaboration','Sustainability','Professionalism','Adaptability'].map(v=>`<li>${v}</li>`).join('')}</ul></section>
+${foot()}`;
+
+const foot=()=>`<footer><span>Sibermond Realty Advisors LLP</span><p>Prices, areas and dates are indicative and subject to change and availability. Please confirm all details, including RERA registration, with your Sibermond manager before making a decision.</p></footer>`;
+
+const rows=l=>l.map((p,n)=>`<a class="row" style="--n:${Math.min(n,8)+2}" data-box="${p.id}" href="#${p.id}"><h2 data-k="${p.id}">${esc(p.name)}</h2><span>${esc(p.at||'Location on request')}</span><b>${esc(p.deal[0][1])}</b>${arr}</a>`).join('');
+const world=w=>`<section class="world" data-box="${w.id}"><div class="top"><h1 class="metal" data-k="${w.id}" tabindex="-1">${w.name}</h1><p>${w.note}</p></div>
+${rows(inWorld(w.id))}</section>${foot()}`;
+
+const frame=p=>{const many=p.img.length>1,tag=many?'button':'div';return Array.isArray(p.img)?`<${tag} class="frame swap"${many?` type="button" aria-label="${esc(p.name)}: show the next view"`:''}${p.shape?` style="--shape:${p.shape}"`:''}>${p.img.map((s,n)=>`<img${n?'':' class="on"'} src="${esc(s)}" data-cap="${esc((Array.isArray(p.cap)?p.cap[n]:p.cap)||'')}" alt="${many?'':esc(p.name)}">`).join('')}${many||p.cap?`<span class="hint">${many?(p.cap?`<span class="cap" style="margin-right:auto">${esc(Array.isArray(p.cap)?p.cap[0]:p.cap)}</span>`:'')+(p.img.length>2?'Next view ':'Other view ')+arr:esc(p.cap)}</span>`:''}</${tag}>`
+ :`<div class="frame">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)} elevation">`:`<div class="hold"><svg aria-hidden="true"><use href="#mark"/></svg>Elevation to follow</div>`}</div>`};
+const project=p=>{const w=WORLDS.find(x=>x.id===p.w);
+return `<div class="page"><article class="sheet"><a class="close" href="#${w.id}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l14 14M15 1 1 15"/></svg>Close</a>${frame(p)}
+<div class="info"><div><h1 class="metal" data-k="${p.id}" tabindex="-1">${esc(p.name)}</h1>${p.at?`<p class="where">${esc(p.at)}</p>`:''}</div>
+${p.hi.length?`<ul>${p.hi.map((h,n)=>`<li style="--n:${n+1}">${esc(h)}</li>`).join('')}</ul>`:`<p class="pending">Key highlights are being finalised. Please ask Sibermond for the latest details.</p>`}
+<dl class="deal" style="--n:${p.hi.length+2}">${p.deal.map(([k,v],n)=>`<div${n?k==='MahaRERA'?' class="reg"':'':' class="price"'}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>Managed by</dt><dd>${esc(p.by||'Sibermond Realty')}</dd></div></dl></div>
+</article></div>${foot()}`};
+const key=()=>{const k=location.hash.slice(1);return WORLDS.some(w=>w.id===k)||PROJECTS.some(p=>p.id===k)?k:'home'};
+let now=null;const pos={};
+/* the arrows move through the projects of the same division, and loop round */
+const step=document.getElementById('step'),[prev,next]=step.children;let dir=0;
+const aim=k=>{const p=PROJECTS.find(x=>x.id===k),l=p?inWorld(p.w):[];step.hidden=l.length<2;if(step.hidden)return;const i=l.indexOf(p);
+ [[prev,l.at(i-1),'Previous'],[next,l[(i+1)%l.length],'Next']].forEach(([a,q,n])=>{a.href='#'+q.id;a.title=q.name;a.setAttribute('aria-label',n+' project: '+q.name)})};
+prev.addEventListener('click',()=>dir=-1);next.addEventListener('click',()=>dir=1);
+const paint=(k,first)=>{const w=WORLDS.find(x=>x.id===k),p=PROJECTS.find(x=>x.id===k);
+ app.innerHTML=w?world(w):p?project(p):home();aim(k);
+ document.title=(w||p?(w||p).name+' | ':'')+'The World of Sibermond';
+ if(!first){scrollTo({top:(p?0:pos[k])||0,behavior:'instant'});if(!step.contains(document.activeElement))app.querySelector('h1[tabindex]')?.focus({preventScroll:true})}now=k};
+const root=document.documentElement,depth=k=>k==='home'?0:WORLDS.some(w=>w.id===k)?1:2;
+{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d'),d=x.createImageData(180,180);
+ for(let i=0;i<d.data.length;i+=4){d.data[i]=217;d.data[i+1]=180;d.data[i+2]=108;d.data[i+3]=Math.random()*15}x.putImageData(d,0,0);root.style.setProperty('--grain',`url(${c.toDataURL()})`)}
+const veil=document.getElementById('veil'),[slab,l1,l2]=veil.children;
+const box=k=>{const r=app.querySelector(`[data-box="${k}"]`)?.getBoundingClientRect();return r&&r.bottom>0&&r.top<innerHeight?r:{left:0,top:innerHeight/2,width:innerWidth,height:1}};
+/* fold(): the panel travels between a clicked box and the full screen */
+const fold=(r,open)=>{const W=innerWidth,H=innerHeight,o={duration:open?820:900,easing:'cubic-bezier(.66,0,.14,1)',fill:'both',direction:open?'normal':'reverse'};
+ if(!open)o.easing='cubic-bezier(.86,0,.34,1)';
+ const sx=r.width/W,at=(x,y,a,b)=>`translate3d(${x}px,${y}px,0) scale(${a},${b})`;
+ const v=[slab.animate([{transform:at(r.left,r.top,sx,r.height/H),opacity:0},{opacity:1,offset:.16},{transform:at(0,0,1,1),opacity:1}],o),
+  l1.animate([{transform:at(r.left,r.top,sx,1),opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.8},{transform:at(0,0,1,1),opacity:0}],o),
+  l2.animate([{transform:at(r.left,r.top+r.height,sx,1),opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.8},{transform:at(0,H-1,1,1),opacity:0}],o)];
+ veil.classList.add('on');return Promise.all(v.map(a=>a.finished))};
+const fade=(e,a,b,ms)=>e.animate([{opacity:a},{opacity:b}],{duration:ms,easing:'ease',fill:'both'}).finished;
+const reset=()=>{[slab,l1,l2,app].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));veil.classList.remove('on')};
+let run=0;const aboutY=()=>document.getElementById('s-about').getBoundingClientRect().top+scrollY;
+document.querySelector('header').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&now==='home'&&a.hash===location.hash)glide(a.hash==='#about'?aboutY():0)});
+const go=async()=>{const k=key(),from=now,ab=location.hash==='#about',q=over.open;if(q)lift(k!=='home');if(k===from){++run;reset();if(k==='home')glide(ab?aboutY():0);return}stop();const id=++run,ok=()=>id===run;
+ pos[from]=scrollY;root.classList.remove('opening');reset();
+ if(calm.matches||q){paint(k);if(ab)scrollTo({top:aboutY(),behavior:'instant'});if(q&&k!=='home')app.firstElementChild.classList.add('open');return}
+ const a=depth(from),b=depth(k);
+ try{
+  if(a===2&&b===2){const d=dir||1;dir=0;aim(k);
+   await app.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translate3d(${-70*d}px,0,0)`}],{duration:280,easing:'cubic-bezier(.4,0,1,1)',fill:'both'}).finished;if(!ok())return;
+   paint(k);await app.animate([{opacity:0,transform:`translate3d(${90*d}px,0,0)`},{opacity:1,transform:'none'}],{duration:760,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'}).finished;if(ok())reset()}
+  else if(b>=a){await fold(box(k),true);if(!ok())return;
+   paint(k);app.firstElementChild.classList.add('open');await fade(slab,1,0,650);if(ok())reset()}
+  else{veil.classList.add('on');l1.style.opacity=l2.style.opacity=0;await fade(slab,0,1,320);if(!ok())return;
+   paint(k);if(ab)scrollTo({top:aboutY(),behavior:'instant'});const e=ab?null:app.querySelector(`[data-box="${from}"]`);if(e){const q=e.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)e.scrollIntoView({block:'center',behavior:'instant'})}
+   l1.style.opacity=l2.style.opacity='';await new Promise(requestAnimationFrame);if(!ok())return;await fold(box(ab?'-':from),false);if(ok())reset()}
+ }catch{/* a newer click took over */}};addEventListener('hashchange',go);
+
+app.addEventListener('click',e=>{const sw=e.target.closest('button.swap');if(sw){const l=[...sw.querySelectorAll('img')],i=l.findIndex(x=>x.classList.contains('on'));l[i].classList.remove('on');const nx=l[(i+1)%l.length],c=sw.querySelector('.cap');nx.classList.add('on');if(c)c.textContent=nx.dataset.cap}if(e.target.closest('#enter'))glide(document.getElementById('s-worlds').offsetTop)});
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='Escape'&&!document.fullscreenElement){const p=PROJECTS.find(x=>x.id===now);if(now!=='home')location.hash=p?p.w:'home'}});
+let gl=0;const stop=()=>cancelAnimationFrame(gl);['wheel','touchstart','keydown'].forEach(x=>addEventListener(x,stop,{passive:true}));
+function glide(y){stop();const y0=scrollY,d=Math.min(y,document.documentElement.scrollHeight-innerHeight)-y0;if(calm.matches)return scrollTo(0,y);let t0;
+ const f=t=>{t0??=t;const x=Math.min((t-t0)/1500,1),e=x<.5?8*x**4:1-(2-2*x)**4/2;scrollTo({top:y0+d*e,behavior:'instant'});if(x<1)gl=requestAnimationFrame(f)};gl=requestAnimationFrame(f)}
+/* the curtain comes down for the menu or the search, and lifts to show the chosen page */
+const over=document.getElementById('over'),edge=over.querySelector('i'),menu=document.querySelector('#p-menu nav'),pic=document.querySelector('#p-menu>svg');let lifting=null;
+const curtain=down=>{const o={duration:calm.matches?0:down?950:850,easing:'cubic-bezier(.7,0,.16,1)',fill:'both',direction:down?'normal':'reverse'};if(!down)o.easing='cubic-bezier(.84,0,.3,1)';
+ edge.animate([{transform:'none',opacity:1},{opacity:1,offset:.85},{transform:`translate3d(0,${innerHeight}px,0)`,opacity:0}],o);return over.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}],o)};
+const raise=what=>{if(over.open)return;stop();document.getElementById('p-menu').hidden=what!=='menu';document.getElementById('p-search').hidden=what!=='search';over.setAttribute('aria-label',what==='menu'?'Menu':'Search projects');
+ root.classList.add('lock');over.classList.add('up');over.showModal();curtain(true);if(what==='menu'){sketch(WORLDS.find(w=>w.id===(PROJECTS.find(p=>p.id===now)?.w||now))||WORLDS[0]);menu.querySelector('a').focus({focusVisible:false})}else{seek('');document.getElementById('q').focus()}};
+const lift=moved=>{if(!over.open||lifting)return;root.classList.remove('lock');lifting=curtain(false);lifting.finished.then(()=>{over.close();over.classList.remove('up');[over,edge].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));lifting=null;if(moved)app.querySelector('h1[tabindex]')?.focus({preventScroll:true})})};
+let drawn;const sketch=w=>{if(!w)return;drawn=w;pic.classList.remove('draw');pic.innerHTML=lines(w.art);pic.getBoundingClientRect();pic.classList.add('draw')};
+menu.innerHTML=WORLDS.map((w,n)=>`<a href="#${w.id}" style="--n:${n}"><b>${w.name}</b><span>${count(inWorld(w.id).length)}</span></a>`).join('')+`<a href="#about" style="--n:${WORLDS.length}"><b>About</b><span>The firm and its founder</span></a>`;
+['pointerover','focusin'].forEach(x=>menu.addEventListener(x,e=>{const a=e.target.closest('a'),w=a&&WORLDS.find(w=>'#'+w.id===a.hash);if(w&&w!==drawn)sketch(w)}));
+document.querySelector('header').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)raise(b.dataset.open)});
+document.getElementById('shut').addEventListener('click',()=>lift());over.addEventListener('cancel',e=>{e.preventDefault();lift()});
+over.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();lift()}});
+over.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if(lifting)return;if(a.hash===(location.hash||'#home')){lift();if(now==='home')glide(a.hash==='#about'?aboutY():0)}else location.hash=a.hash});
+let seek;
+/* search: looks through names, places, highlights, the deal and managers; forgives small spelling slips */
+{const q=document.getElementById('q'),out=document.getElementById('found');let at=0;
+ const norm=s=>s.toLowerCase().replace(/(\d),(?=\d)/g,'$1').replace(/\bbeds?\b|\bbedrooms?\b/g,'bhk').replace(/((?:[\d.]+(?:, | and ))+)([\d.]+) ?bhk/g,(m,a,b)=>a.replace(/([\d.]+)(?:, | and )/g,'$1bhk ')+b+'bhk').replace(/([\d.]+)\s+bhk/g,'$1bhk');
+ const words=s=>norm(s).split(/[^a-z0-9.]+/).filter(w=>w&&w!=='.');
+ const index=PROJECTS.map(p=>({p,name:words(p.name+' '+p.id),all:words([p.name,p.id,p.at,p.by,WORLDS.find(w=>w.id===p.w).name,...p.hi,...p.deal.flat()].join(' '))}));
+ const slip=(a,b)=>{let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(r[j]+1,n[j-1]+1,r[j-1]+(a[i-1]!==b[j-1]));r=n}return Math.min(...r)};
+ const hit=(t,l)=>l.some(w=>w.startsWith(t)),near=(t,l)=>hit(t,l)||t.length>3&&!/\d/.test(t)&&l.some(w=>w.length>3&&slip(t,w)<=(t.length>6?2:1));
+ const search=s=>{let t=words(s);const c=t.filter(w=>!/^(in|the|for|with|and|of|at|a|to)$/.test(w));if(c.length)t=c;if(!t.length)return[];
+  const f=t.map(w=>index.some(x=>hit(w,x.all))?hit:near);
+  return index.filter(x=>t.every((w,i)=>f[i](w,x.all))).map((x,n)=>[t.filter((w,i)=>f[i](w,x.name)).length*100-n,x.p]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])};
+ const look=document.getElementById('look');const show=on=>{out.classList.toggle('on',on);q.setAttribute('aria-expanded',on);if(!on)q.removeAttribute('aria-activedescendant')};
+ const mark=n=>{const l=[...out.querySelectorAll('a')];if(!l.length)return q.removeAttribute('aria-activedescendant');at=(n+l.length)%l.length;l.forEach((a,i)=>{a.classList.toggle('at',i===at);a.setAttribute('aria-selected',i===at)});q.setAttribute('aria-activedescendant',l[at].id);
+  const p=PROJECTS.find(p=>'#'+p.id===l[at].hash);if(look.dataset.p!==p.id){look.dataset.p=p.id;const s=[].concat(p.img)[0];look.innerHTML=s?`<img src="${esc(s)}" alt="">`:'<svg><use href="#mark"/></svg>'}
+  const a=l[at];if(a.offsetTop<out.scrollTop)out.scrollTop=a.offsetTop;else if(a.offsetTop+a.offsetHeight>out.scrollTop+out.clientHeight)out.scrollTop=a.offsetTop+a.offsetHeight-out.clientHeight};
+ const clear=()=>{look.innerHTML='';look.dataset.p=''};
+ const list=()=>{if(!q.value.trim()){show(false);clear();out.innerHTML='<p>Or begin with</p><div class="tips">'+['Worli','Bandra','Karjat','3 BHK','Offices','Villas'].map(s=>`<button type="button">${s}</button>`).join('')+'</div>';return}const l=search(q.value);if(!l.length)clear();
+  out.innerHTML=l.length?l.map(p=>`<a id="f-${p.id}" role="option" tabindex="-1" href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.at||WORLDS.find(w=>w.id===p.w).name)}</span></a>`).join(''):'<p role="status">No project matches. Try a name, a place or a size, such as Worli or 3 BHK.</p>';out.scrollTop=0;show(true);mark(0)};
+ seek=s=>{q.value=s;list()};
+ q.addEventListener('input',list);
+ out.addEventListener('mousedown',e=>e.preventDefault());out.addEventListener('mousemove',e=>{const a=e.target.closest('a'),i=[...out.querySelectorAll('a')].indexOf(a);if(a&&i!==at)mark(i)});
+ out.addEventListener('click',e=>{const b=e.target.closest('button');if(b){seek(b.textContent);q.focus()}});
+ q.addEventListener('keydown',e=>{if(e.isComposing)return;const on=out.classList.contains('on');
+  if(on&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();mark(at+(e.key==='ArrowDown'?1:-1))}
+  else if(on&&e.key==='Enter'){e.preventDefault();out.querySelector('a.at')?.click()}})}
+paint(key(),true);
+if(now==='home'&&!calm.matches){const see=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.replace('wait','in');see.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ app.querySelectorAll('.lead>*,.door,.about>*,.founder>*').forEach(e=>{e.style.setProperty('--d',[...e.parentNode.children].indexOf(e));e.classList.add('wait');see.observe(e)})}
+if(location.hash==='#about')scrollTo({top:aboutY(),behavior:'instant'});
+else if(now==='home'&&!calm.matches){const c=app.querySelector('.cover'),m=c.querySelector('.arms'),pl=c.querySelector('.plate');
+ const centre=()=>{const p=pl.getBoundingClientRect();c.style.setProperty('--ox',(root.clientWidth/2-p.left-m.offsetLeft-m.offsetWidth/2)+'px');c.style.setProperty('--oy',(innerHeight/2-p.top-m.offsetTop-m.offsetHeight/2)+'px')};
+ centre();new ResizeObserver(centre).observe(pl);addEventListener('resize',centre);
+ c.classList.add('intro');root.classList.add('opening');
+ const done=()=>{c.classList.remove('intro');root.classList.remove('opening')},end=setTimeout(done,5600);
+ /* a click, key or scroll skips straight to the finished cover */
+ ['pointerdown','keydown','wheel'].forEach(x=>addEventListener(x,()=>{clearTimeout(end);done()},{once:true,passive:true}))}
+}
+</script>
+</body>
+</html>
