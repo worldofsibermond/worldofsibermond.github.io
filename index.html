@@ -340,8 +340,8 @@ ${foot()}`;
 const foot=()=>`<footer><span>Sibermond Realty Advisors LLP</span><p>Prices, areas and dates are indicative and subject to change and availability. Please confirm all details, including RERA registration, with your Sibermond manager before making a decision.</p></footer>`;
 
 /* managers' phone numbers: add a name here and it appears on every project that person manages */
-const PHONES={Venu:'+91 91376 20612'};
-const calls=p=>Object.entries(PHONES).filter(([n])=>p.by.split(' and ').includes(n)).map(([n,t])=>`<a class="tel" href="tel:${t.replace(/ /g,'')}"><span>Call ${n}</span> ${t}</a><a class="tel wa" href="https://wa.me/${t.replace(/\D/g,'')}?text=${encodeURIComponent(`Hello ${n}, I would like to know more about ${p.name}.`)}" target="_blank" rel="noopener" aria-label="Message ${n} on WhatsApp">WhatsApp</a>`).join('');
+const PHONES={Venu:'+91 91376 20612',Sumeet:'+91 86559 23147'},WHATSAPP=['Venu'];
+const calls=p=>Object.entries(PHONES).filter(([n])=>p.by.split(' and ').includes(n)).map(([n,t])=>`<a class="tel" href="tel:${t.replace(/ /g,'')}"><span>Call ${n}</span> ${t}</a>${WHATSAPP.includes(n)?`<a class="tel wa" href="https://wa.me/${t.replace(/\D/g,'')}?text=${encodeURIComponent(`Hello ${n}, I would like to know more about ${p.name}.`)}" target="_blank" rel="noopener" aria-label="Message ${n} on WhatsApp">WhatsApp</a>`:''}`).join('');
 const rows=l=>l.map((p,n)=>`<a class="row" style="--n:${Math.min(n,8)+2}" data-box="${p.id}" href="#${p.id}"><h2 data-k="${p.id}">${esc(p.name)}</h2><span>${esc(p.at||'Location on request')}</span><b>${esc(p.deal[0][1])}</b>${arr}</a>`).join('');
 const world=w=>`<section class="world" data-box="${w.id}"><div class="top"><h1 class="metal" data-k="${w.id}" tabindex="-1">${w.name}</h1><p>${w.note}</p></div>
 ${rows(inWorld(w.id))}</section>${foot()}`;
