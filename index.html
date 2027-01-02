@@ -157,7 +157,7 @@ footer p{max-width:76ch}
 .deal{border:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .deal div{padding:20px 22px;box-shadow:-1px 0 0 var(--line)}
 .deal dt{color:var(--soft);font-size:14px}.deal dd{overflow-wrap:break-word;font:500 clamp(20px,1.6vw,25px)/1.18 var(--serif);margin-top:5px}
-.deal .price dd{color:var(--gold)}.tel{display:flex;flex-direction:column;justify-content:center;min-height:44px;margin-top:8px;font:500 15px/1.5 var(--sans);color:var(--gold);white-space:nowrap}.tel span{font-size:14px;font-weight:400;color:var(--soft)}.tel:hover{text-decoration:underline;text-underline-offset:4px}
+.deal .price dd{color:var(--gold)}.tel{display:flex;flex-direction:column;justify-content:center;min-height:44px;margin-top:8px;font:500 15px/1.5 var(--sans);color:var(--gold);white-space:nowrap}.tel span{font-size:14px;font-weight:400;color:var(--soft)}.tel.wa{margin-top:0}.tel:hover{text-decoration:underline;text-underline-offset:4px}
 .deal .reg dd{font:400 14px/1.6 var(--sans);letter-spacing:-.01em}
 .close{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:14px;min-height:44px;color:var(--soft);transition:color 0.25s}
 .close:hover{color:var(--gold)}.close svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.2;transition:transform 0.45s var(--soft-ease)}.close:hover svg{transform:rotate(90deg)}
@@ -341,7 +341,7 @@ const foot=()=>`<footer><span>Sibermond Realty Advisors LLP</span><p>Prices, are
 
 /* managers' phone numbers: add a name here and it appears on every project that person manages */
 const PHONES={Venu:'+91 91376 20612'};
-const calls=by=>Object.entries(PHONES).filter(([n])=>by.split(' and ').includes(n)).map(([n,t])=>`<a class="tel" href="tel:${t.replace(/ /g,'')}"><span>Call ${n}</span> ${t}</a>`).join('');
+const calls=p=>Object.entries(PHONES).filter(([n])=>p.by.split(' and ').includes(n)).map(([n,t])=>`<a class="tel" href="tel:${t.replace(/ /g,'')}"><span>Call ${n}</span> ${t}</a><a class="tel wa" href="https://wa.me/${t.replace(/\D/g,'')}?text=${encodeURIComponent(`Hello ${n}, I would like to know more about ${p.name}.`)}" target="_blank" rel="noopener" aria-label="Message ${n} on WhatsApp">WhatsApp</a>`).join('');
 const rows=l=>l.map((p,n)=>`<a class="row" style="--n:${Math.min(n,8)+2}" data-box="${p.id}" href="#${p.id}"><h2 data-k="${p.id}">${esc(p.name)}</h2><span>${esc(p.at||'Location on request')}</span><b>${esc(p.deal[0][1])}</b>${arr}</a>`).join('');
 const world=w=>`<section class="world" data-box="${w.id}"><div class="top"><h1 class="metal" data-k="${w.id}" tabindex="-1">${w.name}</h1><p>${w.note}</p></div>
 ${rows(inWorld(w.id))}</section>${foot()}`;
@@ -352,7 +352,7 @@ const project=p=>{const w=WORLDS.find(x=>x.id===p.w);
 return `<div class="page"><article class="sheet"><a class="close" href="#${w.id}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l14 14M15 1 1 15"/></svg>Close</a>${frame(p)}
 <div class="info"><div><h1 class="metal" data-k="${p.id}" tabindex="-1">${esc(p.name)}</h1>${p.at?`<p class="where">${esc(p.at)}</p>`:''}</div>
 ${p.hi.length?`<ul>${p.hi.map((h,n)=>`<li style="--n:${n+1}">${esc(h)}</li>`).join('')}</ul>`:`<p class="pending">Key highlights are being finalised. Please ask Sibermond for the latest details.</p>`}
-<dl class="deal" style="--n:${p.hi.length+2}">${p.deal.map(([k,v],n)=>`<div${n?k==='MahaRERA'?' class="reg"':'':' class="price"'}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>Managed by</dt><dd>${esc(p.by||'Sibermond Realty')}${calls(p.by)}</dd></div></dl></div>
+<dl class="deal" style="--n:${p.hi.length+2}">${p.deal.map(([k,v],n)=>`<div${n?k==='MahaRERA'?' class="reg"':'':' class="price"'}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>Managed by</dt><dd>${esc(p.by||'Sibermond Realty')}${calls(p)}</dd></div></dl></div>
 </article></div>${foot()}`};
 const key=()=>{const k=location.hash.slice(1);return WORLDS.some(w=>w.id===k)||PROJECTS.some(p=>p.id===k)?k:'home'};
 let now=null;const pos={};
